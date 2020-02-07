@@ -49,7 +49,33 @@ This initializes an empty git repository in your current directory. The next ste
 git submodule add https://github.com/MilSpecSG/Anvil
 ```
 
-This adds Anvil as a submodule to your current project so that you can use it later.
+This adds Anvil as a submodule to your current project so that you can use it later. The final step to adding Anvil is adding the Gradle module definitions in `settings.gradle`. It should look like this:
+
+```
+rootProject.name = 'SimplePvp'
+
+include 'Anvil'
+
+include 'Anvil:anvil-api'
+include 'Anvil:anvil-api:anvil-api-mariadb'
+include 'Anvil:anvil-api:anvil-api-mongodb'
+include 'Anvil:anvil-api:anvil-api-xodus'
+
+include 'Anvil:anvil-common'
+include 'Anvil:anvil-common:anvil-common-mariadb'
+include 'Anvil:anvil-common:anvil-common-mongodb'
+include 'Anvil:anvil-common:anvil-common-xodus'
+
+include 'Anvil:anvil-core'
+include 'Anvil:anvil-core:anvil-core-api'
+include 'Anvil:anvil-core:anvil-core-common'
+include 'Anvil:anvil-core:anvil-core-sponge'
+include 'Anvil:anvil-core:anvil-core-velocity'
+
+include 'Anvil:anvil-sponge'
+
+include 'Anvil:anvil-velocity'
+```
 
 The next step is to add a `.gitignore` file. This tells git which files to ignore when making commits. You can just copy and paste it from [here](https://github.com/MilSpecSG/Anvil/blob/master/.gitignore) and put it in your root project directory.
 
