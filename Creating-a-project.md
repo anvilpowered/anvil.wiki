@@ -49,4 +49,14 @@ This initializes an empty git repository in your current directory. The next ste
 git submodule add https://github.com/MilSpecSG/Anvil
 ```
 
-This adds Anvil as a submodule to your current project so that you can use it later. Please head on over to [Multiplatform design](https://github.com/MilSpecSG/Anvil/wiki/Multiplatform-design) to continue.
+This adds Anvil as a submodule to your current project so that you can use it later.
+
+The next step is to add a `.gitignore` file. This tells git which files to ignore when making commits. You can just copy and paste it from [here](https://github.com/MilSpecSG/Anvil/blob/master/.gitignore) and put it in your root project directory.
+
+```
+Note: If you see the message "You can configure Gradle wrapper to use distribution with sources. It will provide..." above the `build.gradle` file in Intellij,
+go to Preferences > Build, Execution, Deployment > Build Tools > Gradle and
+set "Use Gradle from" to "'wrapper' task in Gradle build script". Click Apply and Ok to save your changes.
+```
+
+Please head on over to [Multiplatform design](https://github.com/MilSpecSG/Anvil/wiki/Multiplatform-design) to continue.
