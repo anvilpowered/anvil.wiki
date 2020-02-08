@@ -12,7 +12,7 @@ To start working with Anvil, create a new Gradle project in your IDE of choice (
 1. File > New > Project
 2. Select `Gradle`
 3. Use `Java 1.8` as `project SDK`
-4. Make sure `Kotlin DSL buildscript` is disabled
+4. Make sure `Kotlin DSL build script` is disabled
 5. Make sure only `java` is selected under `Additional Libraries and Frameworks`
 6. Click next
 7. Pick an `ArtifactId` and `GroupId` for your project (name is usually the same as `ArtifactId`
@@ -40,13 +40,13 @@ While not strictly necessary, it is recommended that you create a git repository
 To start with git, run
 
 ```console
-$ git init
+> git init
 ```
 
 This initializes an empty git repository in your current directory. The next step is to add Anvil as a git submodule. To do this, run
 
 ```console
-$ git submodule add https://github.com/MilSpecSG/Anvil
+> git submodule add https://github.com/MilSpecSG/Anvil
 ```
 
 This adds Anvil as a submodule to your current project so that you can use it later. The final step to adding Anvil is adding the Gradle module definitions in `settings.gradle`. It should look like this:
