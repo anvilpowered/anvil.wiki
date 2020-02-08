@@ -108,4 +108,4 @@ As you can see, Sponge and Velocity have different ways of kicking players. And 
 
 Separating code into these three modules is paramount to writing healthy code that can be easily maintained. Remember, when in doubt [don't repeat yourself](https://wiki.c2.com/?DontRepeatYourself).
 
-Please head on over to [Datastore overview](https://github.com/MilSpecSG/Anvil/wiki/Datastore_Overview) to continue.
+Please head on over to [Hello world!](https://github.com/MilSpecSG/Anvil/wiki/Hello-World!) to continue.
