@@ -19,10 +19,10 @@ Next, we'll create our first class
 1. In common, open src > main > java
 2. Right-click java > new > Java Class
 
-Type `<groupid>.<artifactid>.plugin.<artifactid (camelcase)>`. For `SimplePvp`, this is
+Type `<groupid>.<artifactid>.common.plugin.<artifactid (camelcase)>`. For `SimplePvp`, this is
 
 ```
-rocks.milspecsg.simplepvp.plugin.SimplePvp
+rocks.milspecsg.simplepvp.common.plugin.SimplePvp
 ```
 
 In that same package, let's create a class called `SimplePvpPluginInfo`.
@@ -86,12 +86,67 @@ public class SimplePvpPluginInfo<TString, TCommandSource> implements PluginInfo<
 The next step is to extend the `CommonPlugin` interface. Make sure to define your own type parameter to pass along to `CommonPlugin`. It should look something like this:
 
 ```java
-public class SimplePvp<TPluginContainer> extends CommonPlugin<TPluginContainer> {
+public abstract class SimplePvp<TPluginContainer> extends CommonPlugin<TPluginContainer> {
 
-    @Inject
-    public SimplePvp(Injector injector) {
+    protected SimplePvp(Injector injector) {
         super(SimplePvpPluginInfo.id, injector);
     }
 }
 ```
 
+## Sponge Module
+
+Create a `sponge` module exactly the same way you created the `common` module. This time, the `build.gradle` (in the `sponge` module) should include the following code:
+
+```groovy
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow'
+    id 'org.spongepowered.plugin' version '0.9.0'
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.spongepowered.org/maven' }
+}
+
+dependencies {
+    implementation project(':common')
+    implementation project(':Anvil:anvil-api')
+    implementation project(':Anvil:anvil-common')
+    implementation project(':Anvil:anvil-sponge')
+    implementation guice
+    compileOnly('org.spongepowered:spongeapi:7.2.0-SNAPSHOT') {
+        exclude(module: 'configurate-gson')
+        exclude(module: 'configurate-yaml')
+    }
+    annotationProcessor 'org.spongepowered:spongeapi:7.2.0-SNAPSHOT'
+}
+```
+
+We're now going to create a class with the package and name format, `<groupid>.<artifactid>.sponge.plugin.<artifactid (camelcase)>Sponge`. For `SimplePvp` this is:
+
+```
+rocks.milspecsg.simplepvp.sponge.plugin.SimplePvpSponge
+```
+
+This class will serve as the `sponge` version of our main class. It should look like:
+
+```java
+@Plugin(
+    id = SimplePvpPluginInfo.id,
+    name = SimplePvpPluginInfo.name,
+    version = SimplePvpPluginInfo.version,
+    dependencies = @Dependency(id = "anvil"),
+    description = SimplePvpPluginInfo.description,
+    url = SimplePvpPluginInfo.url,
+    authors = "Cableguy20"
+)
+public class SimplePvpSponge extends SimplePvp<PluginContainer> {
+
+    @Inject
+    public SimplePvpSponge(Injector injector) {
+        super(injector);
+    }
+}
+```
