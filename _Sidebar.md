@@ -13,6 +13,7 @@
 - [Introduction](https://github.com/MilSpecSG/Anvil/wiki/Introduction)
 - [Creating a project](https://github.com/MilSpecSG/Anvil/wiki/Creating-a-project)
 - [Multiplatform design](https://github.com/MilSpecSG/Anvil/wiki/Multiplatform-design)
+- [Hello World!](https://github.com/MilSpecSG/Anvil/wiki/Hello-World!)
 
 ### Datastore
 
