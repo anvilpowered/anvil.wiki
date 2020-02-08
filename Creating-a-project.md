@@ -39,19 +39,19 @@ While not strictly necessary, it is recommended that you create a git repository
 
 To start with git, run
 
-```
-git init
+```console
+$ git init
 ```
 
 This initializes an empty git repository in your current directory. The next step is to add Anvil as a git submodule. To do this, run
 
-```
-git submodule add https://github.com/MilSpecSG/Anvil
+```console
+$ git submodule add https://github.com/MilSpecSG/Anvil
 ```
 
 This adds Anvil as a submodule to your current project so that you can use it later. The final step to adding Anvil is adding the Gradle module definitions in `settings.gradle`. It should look like this:
 
-```
+```groovy
 rootProject.name = 'SimplePvp'
 
 include 'Anvil'
