@@ -46,7 +46,7 @@ To start with git, run
 This initializes an empty git repository in your current directory. The next step is to add Anvil as a git submodule. To do this, run
 
 ```console
-> git submodule add https://github.com/MilSpecSG/Anvil
+> git submodule add https://github.com/AnvilPowered/Anvil
 ```
 
 This adds Anvil as a submodule to your current project so that you can use it later. The final step to adding Anvil is adding the Gradle module definitions in `settings.gradle`. It should look like this:
@@ -85,4 +85,4 @@ go to Preferences > Build, Execution, Deployment > Build Tools > Gradle and
 set "Use Gradle from" to "'wrapper' task in Gradle build script". Click Apply and Ok to save your changes.
 ```
 
-Please head on over to [Multiplatform design](https://github.com/MilSpecSG/Anvil/wiki/Multiplatform-design) to continue.
+Please head on over to [Multiplatform design](https://github.com/AnvilPowered/Anvil/wiki/Multiplatform-design) to continue.
