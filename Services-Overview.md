@@ -98,15 +98,20 @@ public class CommonFoo<
     @Override
     public void foo(UUID userUUID) {
 
-        TPlayer player = userService.getPlayer(userUUID).orElseThrow(IllegalStateException::new);
+        TPlayer player = userService.getPlayer(userUUID)
+            .orElseThrow(IllegalStateException::new);
 
         // casting to TSubject
         if (permissionService.hasPermission((TSubject) player, "somePerm")) {
             // casting to TCommandSource
-            stringResult.builder().blue().append("Hello").sendTo((TCommandSource) player);
+            stringResult.builder()
+                .green().append("Hello")
+                .sendTo((TCommandSource) player);
         } else {
             // casting to TCommandSource
-            stringResult.builder().red().append("Error").sendTo((TCommandSource) player);
+            stringResult.builder()
+                .red().append("Error")
+                .sendTo((TCommandSource) player);
         }
     }
 }
