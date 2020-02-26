@@ -4,7 +4,7 @@
 
 ### Database setup
 
-- [MongoDB](https://github.com/MilSpecSG/MSRepository/wiki/MongoDB_Setup)
+- [MongoDB](https://github.com/MilSpecSG/MSRepository/wiki/MongoDB-Setup)
 
 ## For developers
 
@@ -17,7 +17,7 @@
 
 ### Datastore
 
-[Overview](https://github.com/MilSpecSG/Anvil/wiki/Datastore_Overview)
+[Overview](https://github.com/MilSpecSG/Anvil/wiki/Datastore-Overview)
 - [Dbo](https://github.com/MilSpecSG/Anvil/wiki/Dbo)
     - [MongoDbo](https://github.com/MilSpecSG/Anvil/wiki/MongoDbo)
     - [XodusDbo](https://github.com/MilSpecSG/Anvil/wiki/XodusDbo)
@@ -32,7 +32,7 @@
 
 ### Services
 
-[Overview](https://github.com/MilSpecSG/Anvil/wiki/Services_Overview)
+[Overview](https://github.com/MilSpecSG/Anvil/wiki/Services-Overview)
 - [CommandService](https://github.com/MilSpecSG/Anvil/wiki/CommandService)
 - [CurrentServerService](https://github.com/MilSpecSG/Anvil/wiki/CurrentServerService)
 - [CurrentWorldService](https://github.com/MilSpecSG/Anvil/wiki/CurrentWorldService)
