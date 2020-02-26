@@ -34,7 +34,7 @@ public class MongoMember extends MongoDbo implements Member<ObjectId> {
     }
 
     @Override
-    public int setDetahs(int deaths) {
+    public int setDeaths(int deaths) {
         this.deaths = deaths;
     }
 }
