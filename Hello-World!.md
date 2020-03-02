@@ -1,4 +1,4 @@
-Let's start writing! This guide will assume that you're using IntelliJ IDEA. Additionally, as stated in [creating a project](https://github.com/MilSpecSG/Anvil/wiki/Creating-a-project), this guide will follow the development of a plugin called `SimplePvp`. Wherever you see that name, just replace it with your project name.
+Let's start writing! This guide will assume that you're using IntelliJ IDEA. Additionally, as stated in [creating a project](https://github.com/AnvilPowered/Anvil/wiki/Creating-a-project), this guide will follow the development of a plugin called [SimpleTickets](https://github.com/MilSpecSG/AnvilPowered/SimpleTickets). Wherever you see that name, just replace it with your project name.
 
 ## Common module
 
@@ -19,77 +19,71 @@ Next, we'll create our first class
 1. In common, open src > main > java
 2. Right-click java > new > Java Class
 
-Type `<groupid>.<artifactid>.common.plugin.<artifactid (camelcase)>`. For `SimplePvp`, this is
+Type `<groupid>.<artifactid>.common.plugin.<artifactid (pascalcase)>`. For `SimpleTickets`, this is
 
 ```
-rocks.milspecsg.simplepvp.common.plugin.SimplePvp
+org.anvilpowered.simpletickets.common.plugin.SimpleTickets
 ```
 
-In that same package, let's create a class called `SimplePvpPluginInfo`.
+In that same package, let's create a class called `SimpleTicketsPluginInfo`.
 
 ## Import Anvil
 
-The next step is to tell Gradle which libraries to use. Right now, we want to import `api` and `common` from Anvil. To do this, your `build.gradle` (the one inside `common`) should include the following code:
+The next step is to tell Gradle which libraries to use. Right now, we want to import `anvil-api` and `anvil-base` from Anvil. To do this, your `build.gradle` (the one inside `common`) should include the following code:
 
 ```groovy
 repositories {
     mavenCentral()
     maven { url 'https://repo.spongepowered.org/maven' }
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
 }
 
 dependencies {
-    implementation project(':Anvil:anvil-api')
-    implementation project(':Anvil:anvil-common')
-    implementation guice
+    implementation 'org.anvilpowered:anvil-api:1.0.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-base:1.0.0-SNAPSHOT'
+    implementation 'com.google.inject:guice:4.1.0'
 }
 ```
 
-This tells Gradle that we want to use both `anvil-api` and `anvil-common` in our `common` module. After we have done this, we can start using classes from those modules in our module. Refresh Gradle by clicking the blue elephant or by going to the Gradle tab on the right and clicking the refresh icon. If you get the error
-
-```
-A problem occurred evaluating project ':common'.
-> Project with path ':Anvil:anvil-api' could not be found in project ':common'.
-```
-
-Make sure you have added Anvil to your `settings.gradle` as defined in [creating a project](https://github.com/MilSpecSG/Anvil/wiki/Creating-a-project). (Note that there should also now be an `include 'common'` line)
+This tells Gradle that we want to use both `anvil-api` and `anvil-base` (and guice) in our `common` module. After we have done this, we can start using classes from those modules in our module. Refresh Gradle by clicking the blue elephant or by going to the Gradle tab on the right and clicking the refresh icon.
 
 ## Setting up PluginInfo
 
 Implementations of `PluginInfo` are meant to store the plugin's attributes in `public static final` fields so that they can be used in annotations too. Below is an (incomplete) example of one such implementation.
 
 ```java
-public class SimplePvpPluginInfo<TString, TCommandSource> implements PluginInfo<TString> {
-    public static final String id = "simplepvp";
-    public static final String name = "SimplePvp";
-    public static final String version = "$modVersion";
-    public static final String description = "A plugin that tracks kills and deaths";
-    public static final String url = "https://github.com/AnvilPowered/SimplePvp";
+public class SimpleTicketsPluginInfo<TString, TCommandSource> implements PluginInfo<TString> {
+    public static final String id = "simpletickets";
+    public static final String name = "Simple Tickets";
+    public static final String version = "$modVersion"; // replaced by blossom from gradle
+    public static final String description = "A simple ticket plugin";
+    public static final String url = "https://github.com/AnvilPowered/SimpleTickets";
     public static final String[] authors = {"Cableguy20"};
     public static final String organizationName = "AnvilPowered";
-    public static final String buildDate = "$buildDate";
+    public static final String buildDate = "$buildDate";  // replaced by blossom from gradle
     public TString pluginPrefix;
 
     @Inject
-    public void setPluginPrefix(StringResult<TString, TCommandSource> stringResult) {
-        pluginPrefix = stringResult.builder()
+    public void setPluginPrefix(TextService<TString, TCommandSource> textService) {
+        pluginPrefix = textService.builder()
             .blue().append("[")
             .aqua().append(name)
-            .blue().append("] ")
+            .blue().append("] ") // space at the end to make it easier to append text later
             .build();
     }
 
 ... getters and setters not included ...
 ```
 
-## Extending CommonPlugin
+## Extending BasePlugin
 
-The next step is to extend the `CommonPlugin` interface. Make sure to define your own type parameter to pass along to `CommonPlugin`. It should look something like this:
+The next step is to extend the `BasePlugin` class. Make sure to define your own type parameter to pass along to `BasePlugin`. It should look something like this:
 
 ```java
-public abstract class SimplePvp<TPluginContainer> extends CommonPlugin<TPluginContainer> {
+public abstract class SimpleTickets<TPluginContainer> extends BasePlugin<TPluginContainer> {
 
-    protected SimplePvp(Injector injector) {
-        super(SimplePvpPluginInfo.id, injector);
+    protected SimpleTickets(Injector injector) {
+        super(SimpleTicketsPluginInfo.id, injector);
     }
 }
 ```
@@ -108,14 +102,14 @@ plugins {
 repositories {
     mavenCentral()
     maven { url 'https://repo.spongepowered.org/maven' }
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
 }
 
 dependencies {
     implementation project(':common')
-    implementation project(':Anvil:anvil-api')
-    implementation project(':Anvil:anvil-common')
-    implementation project(':Anvil:anvil-sponge')
-    implementation guice
+    implementation 'org.anvilpowered:anvil-api:1.0.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-base:1.0.0-SNAPSHOT'
+    implementation 'com.google.inject:guice:4.1.0'
     compileOnly('org.spongepowered:spongeapi:7.2.0-SNAPSHOT') {
         exclude(module: 'configurate-gson')
         exclude(module: 'configurate-yaml')
@@ -124,28 +118,28 @@ dependencies {
 }
 ```
 
-We're now going to create a class with the package and name format, `<groupid>.<artifactid>.sponge.plugin.<artifactid (camelcase)>Sponge`. For `SimplePvp` this is:
+We're now going to create a class with the package and name format, `<groupid>.<artifactid>.sponge.plugin.<artifactid (pascalcase)>Sponge`. For `SimpleTickets` this is:
 
 ```
-rocks.milspecsg.simplepvp.sponge.plugin.SimplePvpSponge
+org.anvilpowered.simpletickets.sponge.plugin.SimpleTicketsSponge
 ```
 
 This class will serve as the `sponge` version of our main class. It should look like:
 
 ```java
 @Plugin(
-    id = SimplePvpPluginInfo.id,
-    name = SimplePvpPluginInfo.name,
-    version = SimplePvpPluginInfo.version,
+    id = SimpleTicketsPluginInfo.id,
+    name = SimpleTicketsPluginInfo.name,
+    version = SimpleTicketsPluginInfo.version,
     dependencies = @Dependency(id = "anvil"),
-    description = SimplePvpPluginInfo.description,
-    url = SimplePvpPluginInfo.url,
+    description = SimpleTicketsPluginInfo.description,
+    url = SimpleTicketsPluginInfo.url,
     authors = "Cableguy20"
 )
-public class SimplePvpSponge extends SimplePvp<PluginContainer> {
+public class SimpleTicketsSponge extends SimpleTickets<PluginContainer> {
 
     @Inject
-    public SimplePvpSponge(Injector injector) {
+    public SimpleTicketsSponge(Injector injector) {
         super(injector);
     }
 }
