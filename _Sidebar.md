@@ -15,6 +15,9 @@
 - [Multiplatform design](https://github.com/MilSpecSG/Anvil/wiki/Multiplatform-design)
 - [Hello World!](https://github.com/MilSpecSG/Anvil/wiki/Hello-World!)
 
+### Show me what I need
+- [Project Structure](https://github.com/MilSpecSG/Anvil/wiki/Project-Structure)
+
 ### Datastore
 
 [Overview](https://github.com/MilSpecSG/Anvil/wiki/Datastore-Overview)
