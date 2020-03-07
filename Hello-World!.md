@@ -39,8 +39,8 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.anvilpowered:anvil-api:1.0.0-SNAPSHOT'
-    implementation 'org.anvilpowered:anvil-base:1.0.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-api:1.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-base:1.0-SNAPSHOT'
     implementation 'com.google.inject:guice:4.1.0'
 }
 ```
@@ -107,8 +107,8 @@ repositories {
 
 dependencies {
     implementation project(':common')
-    implementation 'org.anvilpowered:anvil-api:1.0.0-SNAPSHOT'
-    implementation 'org.anvilpowered:anvil-base:1.0.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-api:1.0-SNAPSHOT'
+    implementation 'org.anvilpowered:anvil-base:1.0-SNAPSHOT'
     implementation 'com.google.inject:guice:4.1.0'
     compileOnly('org.spongepowered:spongeapi:7.2.0-SNAPSHOT') {
         exclude(module: 'configurate-gson')
