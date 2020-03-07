@@ -17,6 +17,7 @@
 
 ### Show me what I need
 - [Project Structure](https://github.com/MilSpecSG/Anvil/wiki/Project-Structure)
+- [Guice Setup](https://github.com/MilSpecSG/Anvil/wiki/Guice-Setup)
 
 ### Datastore
 
